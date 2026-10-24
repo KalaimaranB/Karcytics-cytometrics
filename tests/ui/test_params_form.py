@@ -10,9 +10,9 @@ from karcytics_plugins.cytometrics.ui.params_form import ParamsForm
 pytestmark = pytest.mark.ui
 
 PARAMS = [
-    Param("target_channel", "Target", "channel"),
+    Param("target_channel", "Target", "options", source="channel"),
     Param("use_seed", "Use seed", "bool", default=False),
-    Param("seed", "Seed", "channel", enabled_by="use_seed"),
+    Param("seed", "Seed", "options", source="channel", enabled_by="use_seed"),
     Param("diameter", "Diameter", "float", 30.0, 0, 500, unit="length"),
     Param("min_area_px", "Min Area", "float", 100.0, 0, 1e5, unit="area"),
     Param("niter", "Iterations", "int", 0, 0, 2000, advanced=True, special_value_text="Auto"),

@@ -15,35 +15,12 @@ from typing import Any, Protocol
 
 import cv2
 import numpy as np
+from karcytics_sdk.plugin.params import Param
 from scipy import ndimage
 
 from ..model import Channel, ImageSet
 
 Progress = Callable[[int], None]
-
-
-@dataclass(frozen=True)
-class Param:
-    """One user-settable parameter, enough to build its control and validate it.
-
-    ``unit`` is "length" or "area" for sizes the UI shows in µm (px when
-    uncalibrated); the segmenter always receives them in pixels.
-    """
-
-    key: str
-    label: str
-    kind: str  # "float" | "int" | "bool" | "choice" | "channel"
-    default: Any = None
-    minimum: float | None = None
-    maximum: float | None = None
-    step: float | None = None
-    decimals: int = 1
-    unit: str = ""
-    choices: tuple[tuple[str, Any], ...] = ()
-    advanced: bool = False
-    help: str = ""
-    special_value_text: str = ""
-    enabled_by: str = ""  # key of a bool Param that switches this one on
 
 
 @dataclass
@@ -86,7 +63,7 @@ def register(cls: type) -> type:
 
 # ── Shared parameters ────────────────────────────────────────────────────────
 
-TARGET_CHANNEL = Param("target_channel", "Target Channel", "channel")
+TARGET_CHANNEL = Param("target_channel", "Target Channel", "options", source="channel")
 USE_SEED = Param(
     "use_dual_channel",
     "Use a nuclei channel",
@@ -97,7 +74,8 @@ USE_SEED = Param(
 SEED_CHANNEL = Param(
     "seed_channel",
     "Nuclei Channel",
-    "channel",
+    "options",
+    source="channel",
     help="A nuclear stain (e.g. DAPI) used to tell touching cells apart.",
     enabled_by="use_dual_channel",
 )

@@ -112,7 +112,8 @@ class CellCycle(AssayAnalysis):
             Param(
                 "dna_channel",
                 "DNA stain",
-                "channel",
+                "options",
+                source="channel",
                 help="The nuclear stain whose integrated intensity measures DNA content.",
             ),
             Param(

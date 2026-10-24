@@ -97,7 +97,8 @@ class Viability(AssayAnalysis):
             Param(
                 "stain_channel",
                 "Trypan blue seen in",
-                "channel",
+                "options",
+                source="channel",
                 help="The channel where dead cells look darkest (red, for a colour photo).",
             ),
             Param(

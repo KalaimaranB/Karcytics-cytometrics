@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from karcytics_sdk.plugin import PrimaryButton, SecondaryButton
+from karcytics_sdk.plugin import PrimaryButton, SecondaryButton, StageRail
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
 from .steps.base import StepPage
-from .widgets.step_bar import StepBar
 
 
 class Stepper(QWidget):
@@ -18,7 +17,7 @@ class Stepper(QWidget):
         self._ids: list[str] = []
         self._layout = QVBoxLayout(self)
         self._layout.setContentsMargins(0, 0, 0, 0)
-        self._indicator: StepBar | None = None
+        self._indicator: StageRail | None = None
         self._stack = QStackedWidget()
         self._layout.addWidget(self._stack, 1)
 
@@ -40,8 +39,8 @@ class Stepper(QWidget):
             self._layout.removeWidget(self._indicator)
             self._indicator.deleteLater()
         self._ids = [sid for sid, _, _ in steps]
-        self._indicator = StepBar([label for _, label, _ in steps])
-        self._indicator.step_clicked.connect(self.go_to)
+        self._indicator = StageRail([label for _, label, _ in steps])
+        self._indicator.stage_clicked.connect(self.go_to)
         self._layout.insertWidget(0, self._indicator)
         for _, _, page in steps:
             self._stack.addWidget(page)

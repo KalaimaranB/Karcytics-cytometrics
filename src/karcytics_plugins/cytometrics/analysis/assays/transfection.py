@@ -51,7 +51,13 @@ class PercentPositive(AssayAnalysis):
 
     def parameters(self) -> list[Param]:
         return [
-            Param("reporter_channel", "Reporter", "channel", help="The transfection reporter."),
+            Param(
+                "reporter_channel",
+                "Reporter",
+                "options",
+                source="channel",
+                help="The transfection reporter.",
+            ),
             Param(
                 "statistic",
                 "Score by",

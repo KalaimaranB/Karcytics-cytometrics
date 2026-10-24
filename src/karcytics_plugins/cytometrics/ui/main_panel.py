@@ -1489,7 +1489,7 @@ class CytoMetricsPanel(PluginBase):
             return color_for_name(current) != stain and stain_channel(names, stain) is not None
 
         unset = [
-            p.key for p in analysis.parameters() if p.kind == "channel" and needs_channel(p.key)
+            p.key for p in analysis.parameters() if p.source == "channel" and needs_channel(p.key)
         ]
         if unset:
             fallback = self._assay.default_target(names) or names[0]  # type: ignore[union-attr]
