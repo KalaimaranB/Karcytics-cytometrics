@@ -58,7 +58,7 @@
         "src/karcytics_plugins/cytometrics/ui/__init__.py": "79d6e5e8b25080fa220507c98183def79a99ded6f19509eca7225813ff536f94",
         "src/karcytics_plugins/cytometrics/ui/batch.py": "f26fe546c30bacb79aa10ada30875761b7bcef4150f019a4ab1d6235dd015211",
         "src/karcytics_plugins/cytometrics/ui/batch_results.py": "20544160c0da3254a4de1ce31c229b6887b9a18f5798baba7499807053ab9dd0",
-        "src/karcytics_plugins/cytometrics/ui/channel_manager.py": "43f02448f920f2ebebfc60d29919a4e604d76f1e20a57b996678cf316e7bf239",
+        "src/karcytics_plugins/cytometrics/ui/channel_manager.py": "9429acd5c74898efc07e935c03cc90482760f507c9e9008cc401dd1bedfd4f4f",
         "src/karcytics_plugins/cytometrics/ui/compare_view.py": "2ad476f5bb53e0ad737e4b951ffc5b3d80070bcdfba7fb88f8ed3fde7f5294cb",
         "src/karcytics_plugins/cytometrics/ui/dialogs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "src/karcytics_plugins/cytometrics/ui/dialogs/model_center.py": "db09cf5701077b8860e8a365f712fa661cac8939e8814bc53dfb64a8a9abcd4f",

@@ -9,7 +9,7 @@ from karcytics_sdk.plugin import (
     SecondaryButton,
     SubtitleLabel,
 )
-from karcytics_sdk.plugin.dialogs import ask_yes_no, show_warning
+from karcytics_sdk.plugin.dialogs import ask_yes_no, bring_into_project, show_warning
 from karcytics_sdk.plugin.theme_fallback import Colors
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
@@ -215,34 +215,11 @@ class ChannelManagerWidget(QWidget):
 
     def ingest_path(self, path: str):
         """Add a single image file as a channel. Shared by the file dialog and drag-and-drop."""
-        main_win = self.window()
-        pm = getattr(main_win, "project_manager", None)
-
-        final_path = Path(path)
-
-        # 3. Handle Workspace Integration (Copying external files to 'assets')
-        if pm:
-            try:
-                is_in_workspace = pm.assets_dir.resolve() in final_path.resolve().parents
-
-                if not is_in_workspace:
-                    copy_to_workspace = ask_yes_no(
-                        self,
-                        "Copy to Workspace?",
-                        f"The image '{final_path.name}' is outside the project folder.\n\n"
-                        "Would you like to copy it into the project's 'assets' folder for safe keeping and portability?",
-                    )
-                else:
-                    copy_to_workspace = False
-
-                file_hash = pm.add_image(final_path, copy_to_workspace)
-                resolved_path = pm.get_asset_path(file_hash)
-                if resolved_path:
-                    final_path = Path(resolved_path)
-
-            except Exception as e:
-                show_warning(self, "Asset Error", f"Failed to add asset to project:\n{e}")
-                return  # Abort if we can't manage the asset safely
+        # 3. Into the project: offered a copy into 'assets' when it lies outside it
+        resolved = bring_into_project(self, path)
+        if resolved is None:
+            return  # Abort if we can't manage the asset safely
+        final_path = Path(resolved)
 
         assert self.image_set is not None
         palette = ["gray", "green", "magenta", "blue", "red"]
