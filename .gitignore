@@ -24,3 +24,6 @@ dev_private_key.pem
 
 # Sample images: made by tests/data/generate_samples.py (see tests/data/SAMPLES.md)
 tests/data/samples/
+
+# Built docs (wrangler.toml)
+site/
