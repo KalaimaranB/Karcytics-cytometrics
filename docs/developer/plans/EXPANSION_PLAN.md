@@ -122,7 +122,7 @@ karcytics_plugins/cytometrics
 - [x] 1.6 `karcytics-sdk check-licenses` (SDK `acdbcf3`); `doctor` now flags a repo with no license hook. Cytometrics' copy deleted. **Not** done for the ledger verifier, by decision: it is a stdlib-only script so CI can run it before installing anything (the CLI imports PySide6); its four copies are identical apart from formatting.
 - [x] 1.6b `read_plugin_version` (SDK `cc7b5c5`); cytometrics uses it.
 - [x] 1.6c `run_ui_daemon` pre-imports numpy (SDK `cc7b5c5`); cytometrics' workaround removed. Flow keeps its own copy (it also pre-imports pandas); that's flow's call.
-- [ ] 1.7 SDK version bump (proposed 3.1.0) and cytometrics `karcytics-sdk>=3.1.0`. **Waiting on the user:** the SDK's CI publishes to PyPI on push when `main` has an untagged version, and `main` also carries other unpushed work.
+- [x] 1.7 SDK version bump: superseded; the SDK shipped through 3.3.9 and cytometrics now requires `karcytics-sdk>=3.3.8` (2026-12-03).
 
 ### Phase 2: domain model (cytometrics)
 - [x] 2.1 `analysis/model.py`: `Channel` (native dtype, `path`, `as_uint8()` for display and the 8-bit OpenCV segmenters) and `ImageSet` (`add_file` via SDK `read_image`, `get(name)`, `composite()` in RGB, size check). Multi-channel files take their names from metadata (OME/ND2) and colours from stain names (DAPI → blue, GFP → green, Cy5 → magenta, …). Only t=0, z=0 for now (3-D is 8.10). `ImageStack` and its 16-bit truncation are gone; Cellpose now gets native 16-bit data.
