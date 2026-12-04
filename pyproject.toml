@@ -9,7 +9,7 @@ authors = [
   { name = "Kalaimaran Balasothy" },
 ]
 dependencies = [
-    "karcytics-sdk>=3.3.0",
+    "karcytics-sdk>=3.3.8",
     "torch>=2.0",
     "torchvision>=0.15",
     "cellpose>=4.0",  # Cellpose-SAM (cpsam) needs v4
