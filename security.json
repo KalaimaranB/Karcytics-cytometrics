@@ -8,7 +8,7 @@
     "hashes": {
         ".ci_keys/runner_delegation.json": "d2324af9fb2dcca3c220929d52df923c47fc20197fc0f8ee29c74318058ff164",
         ".coderabbit.yaml": "1f32d4df427cec1d50347d5107d319d675a0fa7080bab0402e640974b7a02f42",
-        ".pre-commit-config.yaml": "94f4ba979dccfd46fd6a61218d859fee86e40a5d7e7a792bf8ca3b57ab9e58c7",
+        ".pre-commit-config.yaml": "09ccb8a806b5e0c523fb55fdd12e176e72fc240672e1312c0f0b4149853c664c",
         "mkdocs.yml": "e85a21d8fe74ae807adf623f8918aaf35bea57169eb52c9f384a41f2e3ce9536",
         "scripts/verify_security_ledger.py": "ea4fb34d36ce6c3c8ba2bb9b989907d2dff2cc687941bd5be1ad31ea60e1bcaa",
         "src/karcytics_plugins/cytometrics/__init__.py": "0d28c61be5e714438d61bf0cbf45664cbd80e46292d93df277390378ce024e48",
